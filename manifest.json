@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.yanntalhouarne.moon-lens",
+  "name": "MoonLens",
+  "version": "1.0.0",
+  "author": "Yann Talhouarne",
+  "license": "MIT",
+  "description": "Moonlight & Sunshine bar launcher: live host status, Wake-on-LAN, stream profiles, and PIN pairing",
+  "homepage": "https://github.com/yanntalhouarne/omarchy-moon-lens",
+  "repository": "https://github.com/yanntalhouarne/omarchy-moon-lens",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "MoonLens",
+    "description": "Connect to Sunshine hosts with Moonlight straight from the bar, wake sleeping PCs, switch stream profiles, and pair new hosts",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  },
+  "settings": {
+    "defaults": {
+      "activeProfile": "gaming",
+      "resolution": "match",
+      "fps": 60,
+      "bitrateMbps": 40,
+      "videoCodec": "auto",
+      "videoDecoder": "auto",
+      "displayMode": "borderless",
+      "audioConfig": "stereo",
+      "hdr": false,
+      "yuv444": false,
+      "vsync": true,
+      "framePacing": false,
+      "perfOverlay": false,
+      "audioOnHost": false,
+      "muteOnFocusLoss": false,
+      "absoluteMouse": false,
+      "reverseScroll": false,
+      "swapGamepadButtons": false,
+      "gameOptimization": true,
+      "quitAfter": false,
+      "keepAwake": true,
+      "captureSysKeys": "never",
+      "favoriteApps": "",
+      "lastHostUuid": "",
+      "lastAppName": ""
+    },
+    "schema": [
+      {
+        "key": "activeProfile",
+        "type": "enum",
+        "label": "Active stream profile",
+        "description": "Quick preset applied when launching Moonlight streams from MoonLens.",
+        "defaultValue": "gaming",
+        "options": [
+          { "value": "gaming",  "label": "LAN Gaming (high bitrate, low latency)" },
+          { "value": "desktop", "label": "Desktop 4:4:4 (match display, sharp text)" },
+          { "value": "travel",  "label": "Travel / Wi-Fi (1080p, low bandwidth)" },
+          { "value": "custom",  "label": "Custom settings" }
+        ]
+      },
+      {
+        "key": "resolution",
+        "type": "enum",
+        "label": "Stream resolution",
+        "description": "Target stream resolution ('match' uses your active Hyprland monitor).",
+        "defaultValue": "match",
+        "options": [
+          { "value": "match", "label": "Match this display" },
+          { "value": "720p",  "label": "720p (1280x720)" },
+          { "value": "1080p", "label": "1080p (1920x1080)" },
+          { "value": "1440p", "label": "1440p (2560x1440)" },
+          { "value": "4k",    "label": "4K (3840x2160)" }
+        ]
+      },
+      {
+        "key": "fps",
+        "type": "integer",
+        "label": "Frame rate (FPS)",
+        "description": "Target frames per second (30 to 144).",
+        "defaultValue": 60,
+        "min": 30,
+        "max": 144
+      },
+      {
+        "key": "bitrateMbps",
+        "type": "integer",
+        "label": "Video bitrate (Mbps)",
+        "description": "Target video bitrate in Mbps (5 to 150).",
+        "defaultValue": 40,
+        "min": 5,
+        "max": 150
+      },
+      {
+        "key": "videoCodec",
+        "type": "enum",
+        "label": "Video codec",
+        "defaultValue": "auto",
+        "options": [
+          { "value": "auto",  "label": "Auto" },
+          { "value": "AV1",   "label": "AV1" },
+          { "value": "HEVC",  "label": "HEVC (H.265)" },
+          { "value": "H.264", "label": "H.264" }
+        ]
+      },
+      {
+        "key": "videoDecoder",
+        "type": "enum",
+        "label": "Video decoder",
+        "defaultValue": "auto",
+        "options": [
+          { "value": "auto",     "label": "Auto" },
+          { "value": "hardware", "label": "Hardware" },
+          { "value": "software", "label": "Software" }
+        ]
+      },
+      {
+        "key": "displayMode",
+        "type": "enum",
+        "label": "Display mode",
+        "defaultValue": "borderless",
+        "options": [
+          { "value": "borderless", "label": "Borderless" },
+          { "value": "fullscreen", "label": "Fullscreen" },
+          { "value": "windowed",   "label": "Windowed" }
+        ]
+      },
+      {
+        "key": "audioConfig",
+        "type": "enum",
+        "label": "Audio channels",
+        "defaultValue": "stereo",
+        "options": [
+          { "value": "stereo",       "label": "Stereo" },
+          { "value": "5.1-surround", "label": "5.1 Surround" },
+          { "value": "7.1-surround", "label": "7.1 Surround" }
+        ]
+      },
+      { "key": "hdr",               "type": "boolean", "label": "HDR streaming",          "defaultValue": false },
+      { "key": "yuv444",            "type": "boolean", "label": "YUV 4:4:4 sharp text",   "defaultValue": false },
+      { "key": "vsync",             "type": "boolean", "label": "V-Sync",                 "defaultValue": true  },
+      { "key": "framePacing",       "type": "boolean", "label": "Frame pacing",           "defaultValue": false },
+      { "key": "perfOverlay",       "type": "boolean", "label": "Performance overlay",    "defaultValue": false },
+      { "key": "audioOnHost",       "type": "boolean", "label": "Play audio on host PC",  "defaultValue": false },
+      { "key": "muteOnFocusLoss",   "type": "boolean", "label": "Mute on focus loss",     "defaultValue": false },
+      { "key": "absoluteMouse",     "type": "boolean", "label": "Remote desktop mouse",   "defaultValue": false },
+      { "key": "reverseScroll",     "type": "boolean", "label": "Reverse scroll",         "defaultValue": false },
+      { "key": "swapGamepadButtons","type": "boolean", "label": "Swap A/B & X/Y buttons", "defaultValue": false },
+      { "key": "gameOptimization",  "type": "boolean", "label": "Game optimizations",     "defaultValue": true  },
+      { "key": "quitAfter",         "type": "boolean", "label": "Quit app after session", "defaultValue": false },
+      { "key": "keepAwake",         "type": "boolean", "label": "Keep display awake",     "defaultValue": true  },
+      {
+        "key": "captureSysKeys",
+        "type": "enum",
+        "label": "Capture system keys",
+        "defaultValue": "never",
+        "options": [
+          { "value": "never",      "label": "Never (keep Omarchy shortcuts)" },
+          { "value": "fullscreen", "label": "Fullscreen only" },
+          { "value": "always",     "label": "Always" }
+        ]
+      },
+      {
+        "key": "favoriteApps",
+        "type": "string",
+        "label": "Pinned favorite apps",
+        "description": "Pipe-separated hostUuid::appName entries pinned to the top of each host.",
+        "defaultValue": ""
+      },
+      {
+        "key": "lastHostUuid",
+        "type": "string",
+        "label": "Last streamed host UUID",
+        "description": "Automatically remembered for 1-click Resume Last Stream.",
+        "defaultValue": ""
+      },
+      {
+        "key": "lastAppName",
+        "type": "string",
+        "label": "Last streamed app name",
+        "description": "Automatically remembered for 1-click Resume Last Stream.",
+        "defaultValue": ""
+      }
+    ]
+  }
+}
