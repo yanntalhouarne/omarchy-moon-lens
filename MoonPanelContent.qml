@@ -204,11 +204,10 @@ Item {
 
           Row {
             spacing: Style.space(6)
-            PlainText {
-              text: popup.isStreaming ? "󰄙" : "󰖔"
-              color: popup.accent
-              font.family: Style.font.family
-              font.pixelSize: Style.font.subtitle
+            MoonlightIcon {
+              width: Style.space(18)
+              height: Style.space(18)
+              iconColor: popup.isStreaming ? popup.accent : popup.fg
               anchors.verticalCenter: parent.verticalCenter
             }
             PlainText {
@@ -773,12 +772,11 @@ Item {
             width: parent.width - Style.space(32)
             spacing: Style.space(6)
 
-            PlainText {
+            MoonlightIcon {
               anchors.horizontalCenter: parent.horizontalCenter
-              text: "󰖔"
-              color: popup.muted
-              font.family: Style.font.family
-              font.pixelSize: Style.font.title
+              width: Style.space(28)
+              height: Style.space(28)
+              iconColor: popup.muted
             }
             PlainText {
               width: parent.width

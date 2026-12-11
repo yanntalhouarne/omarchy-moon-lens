@@ -606,23 +606,22 @@ BarWidget {
       }
     }
 
-    // Calm moon icon while idle; glowing accent stream pill while actively streaming
+    // Greyscale Moonlight icon while idle; glowing accent stream pill while actively streaming
     Item {
       id: barContent
       anchors.centerIn: parent
-      implicitWidth: root.isStreaming && !root.vertical ? streamPill.implicitWidth : idleGlyph.implicitWidth
-      implicitHeight: root.isStreaming && !root.vertical ? streamPill.implicitHeight : idleGlyph.implicitHeight
+      implicitWidth: root.isStreaming && !root.vertical ? streamPill.implicitWidth : idleIcon.width
+      implicitHeight: root.isStreaming && !root.vertical ? streamPill.implicitHeight : idleIcon.height
 
-      PlainText {
-        id: idleGlyph
+      MoonlightIcon {
+        id: idleIcon
         visible: !root.isStreaming || root.vertical
         anchors.centerIn: parent
-        text: root.isStreaming ? "󰄙" : "󰖔"
-        color: root.isStreaming
+        width: Math.max(15, Math.round(Style.font.body + 4))
+        height: width
+        iconColor: root.isStreaming
           ? Commons.Color.accent
           : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
-        font.family: root.bar ? root.bar.fontFamily : Style.font.family
-        font.pixelSize: Math.max(12, Math.round(Style.font.body + 1))
       }
 
       Rectangle {
@@ -649,11 +648,10 @@ BarWidget {
             anchors.verticalCenter: parent.verticalCenter
           }
 
-          PlainText {
-            text: "󰄙"
-            color: Commons.Color.accent
-            font.family: root.bar ? root.bar.fontFamily : Style.font.family
-            font.pixelSize: Math.max(10, Math.round(Style.font.bodySmall))
+          MoonlightIcon {
+            width: Math.max(13, Math.round(Style.font.bodySmall + 2))
+            height: width
+            iconColor: Commons.Color.accent
             anchors.verticalCenter: parent.verticalCenter
           }
 

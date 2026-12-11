@@ -180,7 +180,7 @@ test("buildBarTooltip neutralizes dynamic host and app strings", () => {
 });
 
 test("static QML safety audit: PlainText, neutralized tooltips, no shell commands", () => {
-  const qmlFiles = ["BarWidget.qml", "MoonPanelContent.qml"];
+  const qmlFiles = ["BarWidget.qml", "MoonPanelContent.qml", "MoonlightIcon.qml"];
   for (const name of qmlFiles) {
     const src = fs.readFileSync(path.join(ROOT, name), "utf8");
     assert.equal(/\bText\s*\{/.test(src), false, `${name} must use PlainText instead of raw Text`);

@@ -6,7 +6,7 @@ A native **Moonlight & Sunshine** bar launcher for the [Omarchy](https://omarchy
 
 ## Highlights
 
-- **Calm by default, clear while streaming** — sits quietly as a crescent moon icon (`󰖔`) in the top bar while idle, then lights up as a glowing accent pill (`● 󰄙 Gaming-Rig`) whenever a Moonlight stream is active.
+- **Calm by default, clear while streaming** — sits quietly as a crisp greyscale Moonlight icon in the top bar while idle, then lights up as a glowing accent pill while a Moonlight stream is active.
 - **Live Host Cards, Favorites & Resume (`Hosts` tab)** — reads your existing hosts from `Moonlight.conf` strictly read-only, checks reachability and latency (ms) on open, tags LAN vs VPN (`Tailscale`) connections, remembers your last session for 1-click **Resume**, opens each host's Sunshine Web UI (`https://<host>:47990`) in one click, caches and refreshes host apps (`moonlight list`), and pins favorite apps (`★`) to the top.
 - **One-Click Wake-on-LAN** — sends a standard UDP magic packet to sleeping hosts that have a saved MAC address and polls automatically until Sunshine comes online.
 - **Clean Disconnect & Safe 2-Click Quit App** — **Disconnect** closes your local Moonlight stream window while leaving the host app running; **Quit App** stops the running Sunshine session using an inline 2-click confirmation bar (`Esc` cancels).
