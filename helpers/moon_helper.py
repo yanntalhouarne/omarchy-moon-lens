@@ -18,7 +18,6 @@ import ipaddress
 import json
 import os
 import re
-import secrets
 import shutil
 import signal
 import socket
@@ -835,12 +834,19 @@ def _stop_child(proc: subprocess.Popen[str]) -> None:
             pass
 
 
+def build_pair_argv(moon_cmd: list[str], target: str) -> list[str]:
+    """
+    Build argv for Moonlight's native pairing dialog without passing any PIN in
+    process arguments (Moonlight generates and displays the 4-digit PIN internally).
+    """
+    return list(moon_cmd) + ["pair", target]
+
+
 def cmd_pair(raw_host: str) -> None:
     """
-    Pair a Sunshine/Apollo host headlessly using Moonlight's offscreen Qt backend
-    so the 4-digit PIN renders directly inside MoonLens without opening a full-screen
-    Moonlight window. Watches Moonlight.conf (read-only) for the newly persisted
-    paired host and terminates the offscreen Moonlight dialog cleanly once saved.
+    Launch Moonlight's native pairing dialog for a Sunshine/Apollo host without
+    passing any PIN via command-line arguments. Watches Moonlight.conf (read-only)
+    and process exit so MoonLens refreshes immediately once pairing completes.
     """
     target = clean_text(raw_host, 128)
     if not is_valid_host_target(target):
@@ -860,19 +866,7 @@ def cmd_pair(raw_host: str) -> None:
             if _host_matches_target(h, target_low):
                 emit({"event": "done", "ok": False, "error": f"{h.get('name') or target} is already paired"}, 1)
 
-    # Moonlight CLI only accepts a predefined 4-digit pairing code via `--pin`.
-    # This is an ephemeral one-time LAN pairing code (displayed onscreen to enter
-    # in Sunshine's Web UI), never a persistent credential.
-    pin = f"{secrets.randbelow(10000):04d}"
-    emit_line({"event": "pin", "pin": pin, "host": target})
-
-    env = os.environ.copy()
-    env["QT_QPA_PLATFORM"] = "offscreen"
-
-    if len(moon_cmd) >= 3 and os.path.basename(moon_cmd[0]) == "flatpak" and moon_cmd[1] == "run":
-        pair_argv = [moon_cmd[0], "run", "--env=QT_QPA_PLATFORM=offscreen", moon_cmd[2], "--pin", pin, "pair", target]
-    else:
-        pair_argv = moon_cmd + ["--pin", pin, "pair", target]
+    pair_argv = build_pair_argv(moon_cmd, target)
 
     try:
         proc = subprocess.Popen(
@@ -881,7 +875,6 @@ def cmd_pair(raw_host: str) -> None:
             stderr=subprocess.STDOUT,
             text=True,
             bufsize=1,
-            env=env,
         )
     except OSError as exc:
         emit({"event": "done", "ok": False, "error": clean_text(str(exc), 180)}, 1)

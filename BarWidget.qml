@@ -512,8 +512,7 @@ BarWidget {
     }
   }
 
-  // Headless in-plugin pairing via moon_helper.py (`QT_QPA_PLATFORM=offscreen`):
-  // displays the 4-digit PIN right inside MoonLens with no Moonlight window popping up.
+  // Native Moonlight pairing dialog via moon_helper.py (never passes any PIN in CLI argv)
   Process {
     id: pairProc
     property bool handledDone: false

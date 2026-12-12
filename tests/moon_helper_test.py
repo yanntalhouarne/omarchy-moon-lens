@@ -140,6 +140,15 @@ size=2
                 out = json.loads(proc.stdout.strip())
                 self.assertFalse(out["ok"], f"{cmd} must reject unpaired/flag host")
 
+    def test_build_pair_argv_uses_native_dialog_without_cli_pin(self) -> None:
+        argv = MH.build_pair_argv(["/usr/bin/moonlight"], "192.168.1.42")
+        self.assertEqual(argv, ["/usr/bin/moonlight", "pair", "192.168.1.42"])
+        self.assertNotIn("--pin", argv)
+
+        flatpak_argv = MH.build_pair_argv(["/usr/bin/flatpak", "run", "com.moonlight_stream.Moonlight"], "gaming-rig")
+        self.assertEqual(flatpak_argv, ["/usr/bin/flatpak", "run", "com.moonlight_stream.Moonlight", "pair", "gaming-rig"])
+        self.assertNotIn("--pin", flatpak_argv)
+
     def test_disconnect_handles_no_active_stream_safely(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             # Empty fake /proc root => no active stream detected

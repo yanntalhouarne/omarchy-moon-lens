@@ -59,7 +59,7 @@
   "hosts.emptyTitle": "No paired Sunshine hosts yet",
   "hosts.emptyHint": "Open the Pair tab to discover a Sunshine or Apollo PC on your network or enter an IP address.",
   "hosts.noApps": "No cached apps yet",
-  "hosts.unpairedHint": "Not paired yet — click Pair to show the 4-digit PIN here, then open Webapp to approve it.",
+  "hosts.unpairedHint": "Not paired yet — click Pair to open Moonlight's pairing dialog, then open Webapp to approve the PIN.",
   "hosts.sleepingHint": "Host appears asleep. Send a Wake-on-LAN packet or refresh once awake.",
   "hosts.offlineHint": "Host is unreachable. Check that Sunshine is running on the PC.",
 
