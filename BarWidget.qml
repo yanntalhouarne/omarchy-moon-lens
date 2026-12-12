@@ -578,8 +578,8 @@ BarWidget {
     text: ""
     labelVisible: false
     hasVisualContent: true
-    fixedWidth: root.vertical ? -1 : Math.ceil(barIcon.width + Style.spaceReal(8))
-    fixedHeight: root.vertical ? Math.ceil(barIcon.height + Style.spaceReal(6)) : -1
+    fixedWidth: root.vertical ? -1 : Math.ceil(barIcon.width + Style.spaceReal(9))
+    fixedHeight: root.vertical ? Math.ceil(barIcon.height + Style.spaceReal(7)) : -1
     tooltipText: Model.buildBarTooltip(root.effectiveActive, root.effectiveHosts, {
       title: strings.t("plugin.name"),
       streaming: strings.t("tooltip.streaming"),
@@ -609,7 +609,7 @@ BarWidget {
     MoonlightIcon {
       id: barIcon
       anchors.centerIn: parent
-      width: Math.max(12, Math.round(Style.font.body))
+      width: Math.max(15, Math.round(Style.font.body + 2))
       height: width
       iconColor: root.isStreaming
         ? Commons.Color.accent
