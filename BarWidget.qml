@@ -578,8 +578,8 @@ BarWidget {
     text: ""
     labelVisible: false
     hasVisualContent: true
-    fixedWidth: root.vertical ? -1 : Math.ceil(barContent.implicitWidth + Style.spaceReal(12))
-    fixedHeight: root.vertical ? Math.ceil(barContent.implicitHeight + Style.spaceReal(8)) : -1
+    fixedWidth: root.vertical ? -1 : Math.ceil(barIcon.width + Style.spaceReal(8))
+    fixedHeight: root.vertical ? Math.ceil(barIcon.height + Style.spaceReal(6)) : -1
     tooltipText: Model.buildBarTooltip(root.effectiveActive, root.effectiveHosts, {
       title: strings.t("plugin.name"),
       streaming: strings.t("tooltip.streaming"),
@@ -605,68 +605,15 @@ BarWidget {
       }
     }
 
-    // Greyscale Moonlight icon while idle; glowing accent stream pill while actively streaming
-    Item {
-      id: barContent
+    // Compact icon-only Moonlight indicator: monochrome while idle, theme-accent colored while streaming
+    MoonlightIcon {
+      id: barIcon
       anchors.centerIn: parent
-      implicitWidth: root.isStreaming && !root.vertical ? streamPill.implicitWidth : idleIcon.width
-      implicitHeight: root.isStreaming && !root.vertical ? streamPill.implicitHeight : idleIcon.height
-
-      MoonlightIcon {
-        id: idleIcon
-        visible: !root.isStreaming || root.vertical
-        anchors.centerIn: parent
-        width: Math.max(15, Math.round(Style.font.body + 4))
-        height: width
-        iconColor: root.isStreaming
-          ? Commons.Color.accent
-          : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
-      }
-
-      Rectangle {
-        id: streamPill
-        visible: root.isStreaming && !root.vertical
-        anchors.centerIn: parent
-        radius: Math.min(Style.cornerRadius > 0 ? Style.cornerRadius : Style.space(4), Style.space(6))
-        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.20)
-        border.width: Style.spacing.hairline
-        border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.65)
-        implicitWidth: pillRow.implicitWidth + Style.space(10)
-        implicitHeight: Style.space(20)
-
-        Row {
-          id: pillRow
-          anchors.centerIn: parent
-          spacing: Style.space(4)
-
-          Rectangle {
-            width: Style.space(6)
-            height: Style.space(6)
-            radius: width / 2
-            color: Commons.Color.accent
-            anchors.verticalCenter: parent.verticalCenter
-          }
-
-          MoonlightIcon {
-            width: Math.max(13, Math.round(Style.font.bodySmall + 2))
-            height: width
-            iconColor: Commons.Color.accent
-            anchors.verticalCenter: parent.verticalCenter
-          }
-
-          PlainText {
-            text: Model.truncateText(
-              (root.effectiveActive && (root.effectiveActive.hostName || root.effectiveActive.host)) || "Stream",
-              16
-            )
-            color: root.bar ? root.bar.barForeground : Commons.Color.foreground
-            font.family: root.bar ? root.bar.fontFamily : Style.font.family
-            font.pixelSize: Math.max(10, Math.round(Style.font.bodySmall))
-            font.bold: true
-            anchors.verticalCenter: parent.verticalCenter
-          }
-        }
-      }
+      width: Math.max(12, Math.round(Style.font.body))
+      height: width
+      iconColor: root.isStreaming
+        ? Commons.Color.accent
+        : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
     }
   }
 
