@@ -100,6 +100,9 @@
   "settings.keepAwake": "スリープ防止",
   "settings.gameOpts": "ゲーム最適化",
   "settings.swapGamepad": "A/B入替",
+  "settings.barDisplay": "バー表示",
+  "settings.barIcon": "コンパクトアイコン",
+  "settings.barPill": "詳細ピル",
   "settings.cliNote": "Moonlight CLI引数で適用 · Moonlight.confは変更されません",
 
   "pair.manualTitle": "ホスト名またはIPでペアリング",

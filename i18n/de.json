@@ -100,6 +100,9 @@
   "settings.keepAwake": "Wach halten",
   "settings.gameOpts": "Spieloptim.",
   "settings.swapGamepad": "A/B tauschen",
+  "settings.barDisplay": "Leistenanzeige",
+  "settings.barIcon": "Kompaktes Symbol",
+  "settings.barPill": "Detail-Badge",
   "settings.cliNote": "Über Moonlight-CLI-Flags angewendet · Moonlight.conf bleibt unverändert",
 
   "pair.manualTitle": "Per Hostname oder IP koppeln",

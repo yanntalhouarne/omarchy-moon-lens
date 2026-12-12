@@ -100,6 +100,9 @@
   "settings.keepAwake": "Keep Awake",
   "settings.gameOpts": "Game Opts",
   "settings.swapGamepad": "Swap A/B",
+  "settings.barDisplay": "Bar Indicator",
+  "settings.barIcon": "Compact Icon",
+  "settings.barPill": "Detailed Pill",
   "settings.cliNote": "Applied via Moonlight CLI flags · Moonlight.conf is never modified",
 
   "pair.manualTitle": "Pair by Hostname or IP",

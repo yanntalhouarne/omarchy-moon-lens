@@ -100,6 +100,9 @@
   "settings.keepAwake": "Hold vågen",
   "settings.gameOpts": "Spiloptimering",
   "settings.swapGamepad": "Byt A/B",
+  "settings.barDisplay": "Bjælkevisning",
+  "settings.barIcon": "Kompakt ikon",
+  "settings.barPill": "Detaljeret pille",
   "settings.cliNote": "Anvendes via Moonlight CLI-flag · Moonlight.conf ændres aldrig",
 
   "pair.manualTitle": "Par med værtsnavn eller IP",

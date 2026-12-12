@@ -15,6 +15,7 @@ Item {
   required property var strings
   property bool open: false
   property string activeTab: "hosts"
+  property string barDisplayMode: "icon"
   property bool moonlightInstalled: true
   property var hosts: []
   property var discoveredHosts: []
@@ -48,6 +49,7 @@ Item {
   signal openGuiRequested()
   signal openSunshineRequested(string rawHost, int httpPort, bool pinPage)
   signal profileSelected(string pid)
+  signal barDisplayChanged(string mode)
   signal optionChanged(string key, var value)
   signal streamRequested(var hostObj, string appName)
   signal favoriteToggled(string hostUuid, string appName)
@@ -2244,6 +2246,74 @@ Item {
                       anchors.fill: parent
                       cursorShape: Qt.PointingHandCursor
                       onClicked: popup.optionChanged(aiChip.modelData.key, !aiChip.isOn)
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          // Bar Indicator Style Card (Compact Icon vs Detailed Streaming Pill)
+          Rectangle {
+            width: parent.width
+            radius: popup._cardRadius()
+            color: popup.cardBg
+            border.width: Style.spacing.hairline
+            border.color: popup.cardBorder
+            implicitHeight: barStyleRow.implicitHeight + Style.space(12)
+
+            RowLayout {
+              id: barStyleRow
+              anchors.left: parent.left
+              anchors.right: parent.right
+              anchors.verticalCenter: parent.verticalCenter
+              anchors.leftMargin: Style.space(8)
+              anchors.rightMargin: Style.space(8)
+              spacing: Style.space(8)
+
+              PlainText {
+                text: strings.t("settings.barDisplay")
+                color: popup.muted
+                font.family: Style.font.family
+                font.pixelSize: Style.font.caption
+                font.bold: true
+                Layout.fillWidth: true
+              }
+
+              Row {
+                spacing: Style.space(4)
+                Repeater {
+                  model: [
+                    { id: "icon", label: strings.t("settings.barIcon") },
+                    { id: "pill", label: strings.t("settings.barPill") }
+                  ]
+                  delegate: Rectangle {
+                    id: bdPill
+                    required property var modelData
+                    readonly property bool selected: popup.barDisplayMode === modelData.id
+                    radius: Math.max(2, popup._cardRadius() - 3)
+                    implicitWidth: bdLbl.implicitWidth + Style.space(12)
+                    implicitHeight: Style.space(22)
+                    color: selected
+                      ? Qt.rgba(popup.accent.r, popup.accent.g, popup.accent.b, 0.22)
+                      : (bdHover.hovered ? Qt.rgba(popup.fg.r, popup.fg.g, popup.fg.b, 0.08) : Qt.rgba(popup.fg.r, popup.fg.g, popup.fg.b, 0.04))
+                    border.width: Style.spacing.hairline
+                    border.color: selected ? Qt.rgba(popup.accent.r, popup.accent.g, popup.accent.b, 0.65) : popup.cardBorder
+
+                    PlainText {
+                      id: bdLbl
+                      anchors.centerIn: parent
+                      text: bdPill.modelData.label
+                      color: bdPill.selected ? popup.fg : popup.muted
+                      font.family: Style.font.family
+                      font.pixelSize: Style.font.caption
+                      font.bold: bdPill.selected
+                    }
+                    HoverHandler { id: bdHover; acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus }
+                    MouseArea {
+                      anchors.fill: parent
+                      cursorShape: Qt.PointingHandCursor
+                      onClicked: popup.barDisplayChanged(bdPill.modelData.id)
                     }
                   }
                 }

@@ -100,6 +100,9 @@
   "settings.keepAwake": "Manter ativo",
   "settings.gameOpts": "Otim. jogos",
   "settings.swapGamepad": "Trocar A/B",
+  "settings.barDisplay": "Indicador na barra",
+  "settings.barIcon": "Ícone compacto",
+  "settings.barPill": "Pílula detalhada",
   "settings.cliNote": "Aplicado via flags CLI do Moonlight · Moonlight.conf nunca é modificado",
 
   "pair.manualTitle": "Parear por hostname ou IP",

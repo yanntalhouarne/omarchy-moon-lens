@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.yanntalhouarne.moon-lens",
   "name": "MoonLens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Yann Talhouarne",
   "license": "MIT",
   "description": "Moonlight & Sunshine bar launcher: live host status, Wake-on-LAN, stream profiles, and PIN pairing",

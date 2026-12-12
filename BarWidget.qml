@@ -20,7 +20,8 @@ BarWidget {
   property bool demoStreaming: false
 
   // Live persisted settings from shell.json
-  property string barDisplayMode: String(setting("barDisplay", "icon") || "icon")
+  property string previewBarDisplay: ""
+  readonly property string barDisplayMode: previewBarDisplay || String(setting("barDisplay", "icon") || "icon")
   readonly property bool showStreamPill: barDisplayMode === "pill" && isStreaming && !vertical
   readonly property string activeProfile: Model.sanitizeEnum(setting("activeProfile", "gaming"), Model.PROFILES, "gaming")
   readonly property string favoriteAppsRaw: String(setting("favoriteApps", "") || "")
@@ -129,6 +130,15 @@ BarWidget {
   function selectProfile(profileId) {
     var pid = Model.sanitizeEnum(profileId, Model.PROFILES, "gaming")
     _persistPatch({ activeProfile: pid })
+  }
+
+  function setBarDisplay(mode) {
+    var next = mode === "pill" ? "pill" : "icon"
+    if (demoMode) {
+      previewBarDisplay = next
+      return
+    }
+    _persistPatch({ barDisplay: next })
   }
 
   function updateStreamOption(key, value) {
@@ -688,6 +698,7 @@ BarWidget {
       open: root.popupOpen
       strings: strings
       activeTab: root.activeTab
+      barDisplayMode: root.barDisplayMode
       moonlightInstalled: root.effectiveInstalled
       hosts: root.effectiveHosts
       discoveredHosts: root.effectiveDiscovered
@@ -719,6 +730,7 @@ BarWidget {
       onOpenGuiRequested: root.openMoonlightGui()
       onOpenSunshineRequested: function(rawHost, httpPort, pinPage) { root.openSunshineWebUi(rawHost, httpPort, pinPage) }
       onProfileSelected: function(pid) { root.selectProfile(pid) }
+      onBarDisplayChanged: function(mode) { root.setBarDisplay(mode) }
       onOptionChanged: function(k, v) { root.updateStreamOption(k, v) }
       onStreamRequested: function(hostObj, appName) { root.launchStream(hostObj, appName) }
       onFavoriteToggled: function(hostUuid, appName) { root.toggleFavoriteApp(hostUuid, appName) }
