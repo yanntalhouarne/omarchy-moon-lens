@@ -20,6 +20,8 @@ BarWidget {
   property bool demoStreaming: false
 
   // Live persisted settings from shell.json
+  property string barDisplayMode: String(setting("barDisplay", "icon") || "icon")
+  readonly property bool showStreamPill: barDisplayMode === "pill" && isStreaming && !vertical
   readonly property string activeProfile: Model.sanitizeEnum(setting("activeProfile", "gaming"), Model.PROFILES, "gaming")
   readonly property string favoriteAppsRaw: String(setting("favoriteApps", "") || "")
   readonly property var favoritesMap: Model.parseFavorites(favoriteAppsRaw)
@@ -578,8 +580,8 @@ BarWidget {
     text: ""
     labelVisible: false
     hasVisualContent: true
-    fixedWidth: root.vertical ? -1 : Math.ceil(barIcon.width + Style.spaceReal(9))
-    fixedHeight: root.vertical ? Math.ceil(barIcon.height + Style.spaceReal(7)) : -1
+    fixedWidth: root.vertical ? -1 : Math.ceil(barContent.implicitWidth + (root.showStreamPill ? Style.spaceReal(12) : Style.spaceReal(9)))
+    fixedHeight: root.vertical ? Math.ceil(barContent.implicitHeight + Style.spaceReal(7)) : -1
     tooltipText: Model.buildBarTooltip(root.effectiveActive, root.effectiveHosts, {
       title: strings.t("plugin.name"),
       streaming: strings.t("tooltip.streaming"),
@@ -605,15 +607,68 @@ BarWidget {
       }
     }
 
-    // Compact icon-only Moonlight indicator: monochrome while idle, theme-accent colored while streaming
-    MoonlightIcon {
-      id: barIcon
+    // Compact icon-only indicator (default) or detailed host pill while streaming
+    Item {
+      id: barContent
       anchors.centerIn: parent
-      width: Math.max(15, Math.round(Style.font.body + 2))
-      height: width
-      iconColor: root.isStreaming
-        ? Commons.Color.accent
-        : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
+      implicitWidth: root.showStreamPill ? streamPill.implicitWidth : barIcon.width
+      implicitHeight: root.showStreamPill ? streamPill.implicitHeight : barIcon.height
+
+      MoonlightIcon {
+        id: barIcon
+        visible: !root.showStreamPill
+        anchors.centerIn: parent
+        width: Math.max(15, Math.round(Style.font.body + 2))
+        height: width
+        iconColor: root.isStreaming
+          ? Commons.Color.accent
+          : (root.bar ? root.bar.barForeground : Commons.Color.foreground)
+      }
+
+      Rectangle {
+        id: streamPill
+        visible: root.showStreamPill
+        anchors.centerIn: parent
+        radius: Math.min(Style.cornerRadius > 0 ? Style.cornerRadius : Style.space(4), Style.space(6))
+        color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.20)
+        border.width: Style.spacing.hairline
+        border.color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.65)
+        implicitWidth: pillRow.implicitWidth + Style.space(10)
+        implicitHeight: Style.space(20)
+
+        Row {
+          id: pillRow
+          anchors.centerIn: parent
+          spacing: Style.space(4)
+
+          Rectangle {
+            width: Style.space(6)
+            height: Style.space(6)
+            radius: width / 2
+            color: Commons.Color.accent
+            anchors.verticalCenter: parent.verticalCenter
+          }
+
+          MoonlightIcon {
+            width: Math.max(13, Math.round(Style.font.bodySmall + 2))
+            height: width
+            iconColor: Commons.Color.accent
+            anchors.verticalCenter: parent.verticalCenter
+          }
+
+          PlainText {
+            text: Model.truncateText(
+              (root.effectiveActive && (root.effectiveActive.hostName || root.effectiveActive.host)) || "Stream",
+              16
+            )
+            color: root.bar ? root.bar.barForeground : Commons.Color.foreground
+            font.family: root.bar ? root.bar.fontFamily : Style.font.family
+            font.pixelSize: Math.max(10, Math.round(Style.font.bodySmall))
+            font.bold: true
+            anchors.verticalCenter: parent.verticalCenter
+          }
+        }
+      }
     }
   }
 

@@ -23,6 +23,7 @@
   },
   "settings": {
     "defaults": {
+      "barDisplay": "icon",
       "activeProfile": "gaming",
       "resolution": "match",
       "fps": 60,
@@ -50,6 +51,17 @@
       "lastAppName": ""
     },
     "schema": [
+      {
+        "key": "barDisplay",
+        "type": "enum",
+        "label": "Bar indicator style",
+        "description": "Choose between a compact icon-only indicator or a detailed streaming pill showing the active host name.",
+        "defaultValue": "icon",
+        "options": [
+          { "value": "icon", "label": "Compact icon only (colored while streaming)" },
+          { "value": "pill", "label": "Detailed pill (show active host while streaming)" }
+        ]
+      },
       {
         "key": "activeProfile",
         "type": "enum",
